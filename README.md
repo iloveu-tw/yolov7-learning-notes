@@ -4,7 +4,16 @@
 
 本資料庫同時支援短期報告準備與長期知識累積。**YOLOv7 是物件偵測模型，本身不是生成式模型。**
 
-> 目前狀態：先建立 README 學習入口並確認 GitHub 寫入正常。課程筆記、圖解與問答將隨實際教學逐次加入，尚未上傳的內容不表示已完成。
+> 目前已發布第一課：物件偵測、資料與模型怎麼學習，包含三張教學圖、手算例子及複習題。教材已提供，理解檢查仍待回答；尚未發布的課次不表示已完成。
+
+## 今天從這裡開始
+
+1. [閱讀第一課 L01：物件偵測、資料與模型怎麼學習](foundations/L01_detection_data_training.md)（約50分鐘）。
+2. [先回想，再展開複習題答案](review/L01_review.md)。
+3. [把第一課接回專案簡報的說法](simpsons-report/L01_slide_bridge.md)。
+4. [查看實際學習進度](PROGRESS.md)。
+
+不需先安裝程式；先看圖，再跟著座標與參數更新例子算一次。回答課末三題後，再依你的理解安排補強或下一課。
 
 ## 學習目標
 
@@ -66,7 +75,7 @@ Focal Loss 與 SE 各有其原始研究，不能因專案使用或比較這些�
 
 ## 預計目錄
 
-下列是後續整理方向，**目前僅發布本 README**：
+下列是整理方向。**目前已發布L01、複習題、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
 
 ```text
 yolov7-learning-notes/
@@ -100,6 +109,7 @@ yolov7-learning-notes/
 
 ## 官方來源
 
+- [第一課使用的來源與教學界線](references/README.md)
 - [YOLOv7：CVPR 2023 論文與補充資料入口](https://openaccess.thecvf.com/content/CVPR2023/html/Wang_YOLOv7_Trainable_Bag-of-Freebies_Sets_New_State-of-the-Art_for_Real-Time_Object_Detectors_CVPR_2023_paper.html)
 - [YOLOv7 官方程式庫：WongKinYiu/yolov7](https://github.com/WongKinYiu/yolov7)
 
