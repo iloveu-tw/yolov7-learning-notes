@@ -2,7 +2,7 @@
 
 [回首頁](../README.md) · [回第一課](../foundations/L01_detection_data_training.md)
 
-本頁列L01至L03實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
+本頁列L01至L04實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
 
 <a name="s1"></a>
 
@@ -169,3 +169,56 @@ L03圖表用gamma=2、暫不含alpha，單獨解釋調節因子，並另列含al
 ## L03自製教材與版本
 
 2026-11-29提供：三項損失示意、更新流程、Focal單項損失比較。數字均為手算／純算術驗證，沒有匯入torch、載入模型、執行推論或訓練。L02仍未逐題檢核，依使用者同意繼續L03，不代填理解成果。
+
+
+<a name="s16"></a>
+
+## S16｜L04架構與靜態尺寸依據
+
+【官方實作】固定commit a207844b1ce82d204ab36d87d496728d3d2348e7的[cfg/training/yolov7.yaml](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/cfg/training/yolov7.yaml)。
+
+- L1–10：nc=80、depth／width倍數1、三尺度各3個anchor。
+- L14–71：骨幹；3～11號局部聚合及24、37、50號側路特徵。
+- L75–103：51號SPPCSPC，52～55號第一次上採樣／側路／串接，63號整合後再向細尺度。
+- L105–133：向中、粗尺度降採樣及融合；80、93號串接都有三個來源，縮約圖未展開其內部。
+- L135–139：102～104號RepConv、105號IDetect。
+
+【教學尺寸推導】640方形RGB、倍數1的條件下，用配置連線與整數尺寸公式逐層推導。沒有匯入torch、建立模型、載入權重或執行forward。結果是算術核對，不等於模型執行驗證。
+
+圖1合併部分中間卷積、1×1通道調整與降採樣內部支路；圖2展開52～55的尺寸，56～63合併表示；圖3僅重繪3～11號局部連線。三圖適用標準P5配置，不套到tiny或P6家族全部變體。
+
+<a name="s17"></a>
+
+## S17｜SPPCSPC
+
+[models/common.py，L262–282](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/common.py#L262-L282)：不同池化核5、9、13，stride=1與適當padding，配合卷積、串接形成模組。L04只說明粗尺度處理用途，未宣稱單獨效果已被本課實驗證明。
+
+<a name="s18"></a>
+
+## S18｜串接的維度
+
+[models/common.py，L56–62](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/common.py#L56-L62)：Concat按指定維度串接，該配置args=[1]對應NCHW中的通道維度。教材為易讀改用H×W×C書寫，沒有更改實作資料排列。
+
+<a name="s19"></a>
+
+## S19｜RepConv支路不能一概而論
+
+[models/common.py，L463–505](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/common.py#L463-L505)：類別名稱RepConv，程式註解寫Represented convolution；本課按重參數化機制以Re-parameterized Convolution解釋其用途，不把展開名稱當作類別旁的原文引句。
+
+僅c2==c1且stride==1時建立identity＋BN分支；另有3×3＋BN與1×1＋BN，最後相加後活化。配合S16可推得102、103、104輸入輸出通道不同，故這三處不建立identity。這是固定配置的程式條件分析，不是整個家族共同結論。
+
+<a name="s20"></a>
+
+## S20｜IDetect、三尺度與候選維度
+
+[models/yolo.py，L97–140](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/yolo.py#L97-L140)：nc+5、anchor數、各分支輸出卷積與ImplicitA／ImplicitM，reshape及推論解碼、候選合併。
+
+[models/yolo.py，L736起parse_model](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/yolo.py#L736)：依配置解析模組、來源與通道。L04未執行此函式，只依配置作靜態算術追蹤。
+
+每尺度3 anchors、80類、640方形輸入時，3×85=255是預測卷積輸出通道，25,200是解碼／篩選前的候選位置與anchor組合數。不是最終物件數，也不是模型實測。
+
+## L04圖表、專案銜接與學習狀態
+
+2026-11-29提供。兩張PNG為自製架構／尺寸重繪，一張Mermaid為局部連線圖；均無角色原圖或模型輸出。專案第9、15頁僅作獨立口說銜接，記為「簡報呈現的設計」，未以此核驗實際run或SE效果。
+
+本課對應v3的L03回想20分＋讀圖30分；提前提供不代表實際已花50分鐘或理解通過。來源定位用固定commit檔案行號，與原論文頁段引用分開。
