@@ -4,16 +4,16 @@
 
 本資料庫同時支援短期報告準備與長期知識累積。**YOLOv7 是物件偵測模型，本身不是生成式模型。**
 
-> 目前已發布第一課：物件偵測、資料與模型怎麼學習，包含三張教學圖、手算例子及複習題。教材已提供，理解檢查仍待回答；尚未發布的課次不表示已完成。
+> 第一課已收到你「已理解」的回報。目前進入第二課：CNN、特徵圖、通道與YOLOv7多尺度架構，附四張教學圖與手算例子。第二課理解檢查待回答；不把自述理解寫成逐題核驗。
 
 ## 今天從這裡開始
 
-1. [閱讀第一課 L01：物件偵測、資料與模型怎麼學習](foundations/L01_detection_data_training.md)（約50分鐘）。
-2. [先回想，再展開複習題答案](review/L01_review.md)。
-3. [把第一課接回專案簡報的說法](simpsons-report/L01_slide_bridge.md)。
+1. [閱讀第二課 L02：CNN、特徵圖、通道與多尺度](foundations/L02_cnn_multiscale.md)（約50分鐘）。
+2. [先回想，再展開第二課複習答案](review/L02_review.md)。
+3. [把第二課接回簡報P09、P15、P31](simpsons-report/L02_slide_bridge.md)。
 4. [查看實際學習進度](PROGRESS.md)。
 
-不需先安裝程式；先看圖，再跟著座標與參數更新例子算一次。回答課末三題後，再依你的理解安排補強或下一課。
+不需安裝程式。先看卷積手算，再追特徵通道與多尺度資料流，回答課末三題後再補強。[第一課](foundations/L01_detection_data_training.md)與[第一課複習](review/L01_review.md)保留供回顧，不要求重做。
 
 ## 學習目標
 
@@ -75,7 +75,7 @@ Focal Loss 與 SE 各有其原始研究，不能因專案使用或比較這些�
 
 ## 預計目錄
 
-下列是整理方向。**目前已發布L01、複習題、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
+下列是整理方向。**目前已發布L01–L02、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
 
 ```text
 yolov7-learning-notes/
@@ -109,7 +109,7 @@ yolov7-learning-notes/
 
 ## 官方來源
 
-- [第一課使用的來源與教學界線](references/README.md)
+- [各課使用的來源與教學界線](references/README.md)
 - [YOLOv7：CVPR 2023 論文與補充資料入口](https://openaccess.thecvf.com/content/CVPR2023/html/Wang_YOLOv7_Trainable_Bag-of-Freebies_Sets_New_State-of-the-Art_for_Real-Time_Object_Detectors_CVPR_2023_paper.html)
 - [YOLOv7 官方程式庫：WongKinYiu/yolov7](https://github.com/WongKinYiu/yolov7)
 
@@ -119,4 +119,4 @@ yolov7-learning-notes/
 
 本倉庫公開保存整理後的學習文字與經確認可納入的教學材料。原始簡報、資料集、角色原圖、標註、模型權重、訓練輸出及私密紀錄不隨學習筆記整批上傳。
 
-本 README 建立日期：2026-11-28。後續內容依實際教學更新。
+本 README 建立日期：2026-11-28；最近更新：2026-11-29。後續內容依實際教學更新。
