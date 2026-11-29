@@ -2,7 +2,7 @@
 
 [回首頁](../README.md) · [回第一課](../foundations/L01_detection_data_training.md)
 
-本頁列L01與L02實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
+本頁列L01至L03實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
 
 <a name="s1"></a>
 
@@ -107,3 +107,65 @@ L02圖4依此重繪縮約主要連線，合併部分中間卷積；不是完整�
 ## L02自製圖與算例
 
 四圖為卷積手算、RGB到特徵通道、尺度尺寸，以及依S7重繪的縮約資料流。未使用角色圖片或模型推論輸出。L01於11/29收到使用者「已理解」的自述；這不是數學測驗或模型驗證結果。
+
+
+<a name="s10"></a>
+
+## S10｜三項損失與Focal啟用條件
+
+【官方實作】以下S10～S13、S15均固定於WongKinYiu/yolov7，commit：
+`a207844b1ce82d204ab36d87d496728d3d2348e7`。這是可確認版本的程式，不宣稱為原論文全部實驗快照。
+
+[utils/loss.py，L556–636](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/loss.py#L556-L636)：
+
+- L564–573：cls／obj的BCE、label smoothing、只有fl_gamma>0才包Focal。
+- L576：三尺度objectness平衡係數；不是三項損失總權重。
+- L585及L638起：先建立配對；本課不展開OTA演算法。
+- L598–617：配對後CIoU定位、品質相關obj目標、nc>1才計算cls。
+- L623–636：跨尺度obj累積、三項加權、總和，以及返回時的batch倍率。
+
+L03採這條標準P5 loss路徑說明，不把AuxOTA、BinOTA等變體混成一個實作。教學IoU、BCE及加權數字均不是官方實測。
+
+<a name="s11"></a>
+
+## S11｜輸入權重到有效權重、loss路徑
+
+[train.py，L281–288](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L281-L288)：box乘3/nl；cls乘nc/80×3/nl；obj乘(imgsz/640)²×3/nl，並設定gr=1。
+
+[train.py，L300–301](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L300-L301)初始化兩種loss；[L359–365](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L359-L365)依loss_ota選擇呼叫。不能只看到類別定義，就認定某次訓練有用。
+
+<a name="s12"></a>
+
+## S12｜一份固定P5設定，不代表全家族
+
+[data/hyp.scratch.p5.yaml，L8–16](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/data/hyp.scratch.p5.yaml#L8-L16)：box=0.05、cls=0.3、obj=0.7、fl_gamma=0.0；最後的loss_ota=1見[檔案末行](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/data/hyp.scratch.p5.yaml)。
+
+這些是設定檔輸入，不是專案run有效值，也不能由此推定所有官方配置均相同。
+
+<a name="s13"></a>
+
+## S13｜IoU與CIoU的實作區別
+
+[utils/general.py，L344–387](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/general.py#L344-L387)：交集、聯集、IoU，以及CIoU的中心距離與長寬比處理。L03先用1−IoU教學，明確不當作完整官方box loss。
+
+<a name="s14"></a>
+
+## S14｜Focal Loss的原始研究歸屬
+
+Lin、Goyal、Girshick、He、Dollár，*Focal Loss for Dense Object Detection*，ICCV 2017。
+
+[作者所屬研究機構的論文介紹](https://ai.meta.com/research/publications/focal-loss-for-dense-object-detection/)；[CVF論文入口](https://openaccess.thecvf.com/content_iccv_2017/html/Lin_Focal_Loss_for_ICCV_2017_paper.html)。
+
+本課僅依研究機構摘要核對提出者、會議年份及降低容易樣本影響的動機；CVF頁面／PDF本次直接讀取遇403，未下載或聲稱逐頁研讀。公式與實作細節依S15核對，數字由教材自行計算。這不是YOLOv7原論文的新貢獻，也不借用原研究結果證明專案有效。
+
+<a name="s15"></a>
+
+## S15｜Focal公式與預設參數
+
+[utils/loss.py，L121–148](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/loss.py#L121-L148)：FocalLoss類別預設gamma=1.5、alpha=0.25；先算BCE，再乘alpha_factor與(1−p_t)^gamma，最後按reduction聚合。實際gamma由呼叫端傳入。
+
+L03圖表用gamma=2、暫不含alpha，單獨解釋調節因子，並另列含alpha例子。硬標籤與軟目標分開說明，不宣稱這些教學數字是官方實驗。
+
+## L03自製教材與版本
+
+2026-11-29提供：三項損失示意、更新流程、Focal單項損失比較。數字均為手算／純算術驗證，沒有匯入torch、載入模型、執行推論或訓練。L02仍未逐題檢核，依使用者同意繼續L03，不代填理解成果。

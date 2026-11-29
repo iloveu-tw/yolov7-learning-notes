@@ -7,8 +7,9 @@
 | 課次 | 主題 | 理解狀態 |
 |---|---|---|
 | [L01](L01_detection_data_training.md) | 物件偵測、資料、座標與模型學習 | 使用者11/29自述已理解，未逐題核驗 |
-| [L02](L02_cnn_multiscale.md) | CNN、特徵圖、通道與多尺度架構 | 教材已提供，待回答 |
+| [L02](L02_cnn_multiscale.md) | CNN、特徵圖、通道與多尺度架構 | 已討論概念，未逐題核驗 |
+| [L03](L03_loss_focal.md) | 三項損失、權重與Focal Loss | 教材已提供，待回答 |
 
-目前從L02開始。[L01複習](../review/L01_review.md)保留供按需回看，不要求先重做；[L02複習](../review/L02_review.md)供本課手算與自評。
+目前從L03開始。[L01複習](../review/L01_review.md)保留供按需回看，不要求先重做；[L02複習](../review/L02_review.md)保留供架構手算與自評。
 
-下一課預計是損失權重與Focal Loss，尚未發布。
+[L03複習](../review/L03_review.md)可練三種損失、加權與Focal。下一課預計是SE通道注意力，尚未發布。

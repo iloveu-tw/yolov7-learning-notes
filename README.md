@@ -4,16 +4,16 @@
 
 本資料庫同時支援短期報告準備與長期知識累積。**YOLOv7 是物件偵測模型，本身不是生成式模型。**
 
-> 第一課已收到你「已理解」的回報。目前進入第二課：CNN、特徵圖、通道與YOLOv7多尺度架構，附四張教學圖與手算例子。第二課理解檢查待回答；不把自述理解寫成逐題核驗。
+> 第一課收到「已理解」的自述；第二課已討論通道、P3／P4／P5、ELAN與RepConv，未完成逐題檢核。現在進入第三課：三種損失、損失權重與Focal Loss。
 
 ## 今天從這裡開始
 
-1. [閱讀第二課 L02：CNN、特徵圖、通道與多尺度](foundations/L02_cnn_multiscale.md)（約50分鐘）。
-2. [先回想，再展開第二課複習答案](review/L02_review.md)。
-3. [把第二課接回簡報P09、P15、P31](simpsons-report/L02_slide_bridge.md)。
+1. [閱讀第三課L03：模型怎麼知道猜錯？](foundations/L03_loss_focal.md)（約45～50分鐘）。
+2. [先回想，再展開第三課答案](review/L03_review.md)。
+3. [練習損失與Focal的上台說明](simpsons-report/L03_slide_bridge.md)。
 4. [查看實際學習進度](PROGRESS.md)。
 
-不需安裝程式。先看卷積手算，再追特徵通道與多尺度資料流，回答課末三題後再補強。[第一課](foundations/L01_detection_data_training.md)與[第一課複習](review/L01_review.md)保留供回顧，不要求重做。
+不需安裝程式。先分清三種錯誤，再看手算、權重與Focal。需要回顧架構時，閱讀[第二課](foundations/L02_cnn_multiscale.md)；[第一課](foundations/L01_detection_data_training.md)亦保留。
 
 ## 學習目標
 
@@ -75,7 +75,7 @@ Focal Loss 與 SE 各有其原始研究，不能因專案使用或比較這些�
 
 ## 預計目錄
 
-下列是整理方向。**目前已發布L01–L02、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
+下列是整理方向。**目前已發布L01–L03、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
 
 ```text
 yolov7-learning-notes/
