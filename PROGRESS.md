@@ -26,3 +26,11 @@ L02、L03仍可按卡點回補，沒有回答或計時就不寫成已檢核或�
 ## 2026-11-30補充紀錄
 
 L04已彙整SE位置、上／下採樣、IDetect、三尺度候選與SPPCSPC六組問題，[集中複習入口](foundations/L04_architecture_reading.md#l04-faq)。原圖v2與原課程編號保留，未新增必修時數。這是提問與解說紀錄，不代表逐題檢核或彩排通過。
+
+## 2026-11-30：L01～L03分課歸檔
+
+- [L01澄清索引](foundations/L01_detection_data_training.md#l01-clarifications)：六組教材歸納，保留11/29理解自述，未虛構個人逐題提問。
+- [L02實際提問](foundations/L02_cnn_multiscale.md#l02-qa)：權重數、多尺度、小物件、MPS、整體流程、RepConv、ELAN與兩者比較，共八組。
+- [L03澄清索引](foundations/L03_loss_focal.md#l03-clarifications)：六組既有教材澄清，目前未找到獨立技術追問。
+
+各課複習頁已加入連結，L04既有六組問答保留。本次只是歸檔，沒有新增理解通過或實際學習時長。

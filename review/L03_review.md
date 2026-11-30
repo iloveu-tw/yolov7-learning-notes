@@ -101,3 +101,7 @@
 - 實際學習分鐘：未記錄。
 
 來源及教學界線見[教材](../foundations/L03_loss_focal.md)與[來源表](../references/README.md#s10)。
+
+## 問題與澄清回顧
+
+[本課集中歸檔](../foundations/L03_loss_focal.md#l03-clarifications)：教材既有澄清歸納；未虛構個人提問紀錄。參考答案與個人實際回答仍分開記錄。

@@ -14,3 +14,14 @@
 目前從L04開始。[L01複習](../review/L01_review.md)保留供按需回看，不要求先重做；[L02複習](../review/L02_review.md)保留供架構手算與自評。
 
 [L03複習](../review/L03_review.md)可練三種損失、加權與Focal。[L04看圖複習](../review/L04_review.md)對應本階段。下一課預計是SE通道注意力，尚未發布。
+
+## 各課問題與澄清
+
+| 課次 | 歸檔入口 | 紀錄性質 |
+|---|---|---|
+| L01 | [六組易混淆事項](L01_detection_data_training.md#l01-clarifications) | 既有教材歸納，非個人逐題提問 |
+| L02 | [八組實際提問](L02_cnn_multiscale.md#l02-qa) | 本對話提問摘要及後續澄清 |
+| L03 | [六組易混淆事項](L03_loss_focal.md#l03-clarifications) | 既有教材歸納，非個人逐題提問 |
+| L04 | [六組實際問答](L04_architecture_reading.md#l04-faq) | SE位置、採樣、IDetect、候選與SPPCSPC |
+
+歸檔日期2026-11-30。共通知識留在所屬課次；跨課必要條件互相連結。沒有將教材解說或參考答案當成使用者檢核結果。
