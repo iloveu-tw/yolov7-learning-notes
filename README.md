@@ -11,7 +11,7 @@
 1. [L05：SE通道注意力](foundations/L05_se_attention.md)（約50分鐘）。
 2. [L05複習與預設澄清](review/L05_review.md)。
 3. [接回專案第15頁的講稿](simpsons-report/L05_slide_bridge.md)。
-4. [每日排程v3摘要](SCHEDULE.md)與[實際進度](PROGRESS.md)。
+4. [每日排程v3摘要](SCHEDULE.md)、[32頁簡報學習對照](simpsons-report/SLIDE_LEARNING_MAP.md)與[實際進度](PROGRESS.md)。
 
 先看主特徵與摘要兩條路，再算平均、係數及8192參數。需要回顧插入位置，可讀[L04架構讀圖](foundations/L04_architecture_reading.md)。教材可提前提供，不增加單日學習預算。
 
