@@ -2,7 +2,7 @@
 
 [回首頁](../README.md) · [回第一課](../foundations/L01_detection_data_training.md)
 
-本頁列L01至L05實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
+本頁列L01至L08及L05-B實際使用的來源。引用與計算分開，外部文件只作對應概念參照，不把教材玩具模型當成來源的實驗。
 
 <a name="s1"></a>
 
@@ -277,3 +277,50 @@ Hu, Jie；Shen, Li；Sun, Gang，Squeeze-and-Excitation Networks，CVPR 2018。�
 ## L05來源與教學範圍
 
 2026-11-30提供，原排12/01。兩張自製PNG分別說明主特徵／摘要路徑及手算；不使用角色圖片、原圖截取或模型輸出。專案第15頁僅獨立說明插入位置與參數條件，沒有核驗run、hook、梯度或結果。L04等前課理解狀態不因進入L05而自動通過。
+
+
+<a name="s25"></a>
+
+## S25｜P／R、F1操作點與AP計算
+
+【官方實作】WongKinYiu/yolov7，固定commit a207844b1ce82d204ab36d87d496728d3d2348e7。
+
+[utils/metrics.py，L18–110](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/metrics.py#L18-L110)：排序、累積TP／FP、PR插值、平均F1最大操作點，以及compute_ap的端點、precision envelope、101點插值與梯形積分。v5_metric會影響端點處理。
+
+L06四候選表只列排序點，不聲稱其手繪形狀就是正式積分，也不把該程式等同所有版本COCOeval。P／R、F1與IoU手算是自製教學例子。test.py使用IoU大於號見S26；口語「達門檻」不可取代邊界程式規則。
+
+<a name="s26"></a>
+
+## S26｜AP匹配、混淆矩陣與平均
+
+[test.py，L78–79](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/test.py#L78-L79)建立0.5～0.95十個IoU門檻；[L178–212](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/test.py#L178-L212)按類別處理匹配及記錄correct；[L224–227](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/test.py#L224-L227)取得AP50、IoU平均與各類平均。
+
+[utils/metrics.py，L113–159](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/metrics.py#L113-L159)的ConfusionMatrix另有信心篩選與幾何匹配流程。L06不據此替專案自訂案例程式作一致性認定，也不依程式註解猜矩陣方向；讀真實矩陣須核對軸與產生流程。
+
+NMS依S21，與預測對真值匹配分開。L06圓形／方形錯類例子是教學假設，不是角色案例或實測。
+
+<a name="s27"></a>
+
+## S27｜EMA、fitness與保存
+
+[utils/torch_utils.py，L269–299](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/torch_utils.py#L269-L299)：ModelEMA，衰減隨更新次數過渡，更新浮點狀態。教學β=0.9是簡化值，不是該程式固定係數。
+
+[utils/metrics.py，L12–15](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/metrics.py#L12-L15)：fitness權重[0,0,0.1,0.9]；[train.py，L410–466](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L410-L466)以EMA驗證、更新最佳fitness及保存checkpoint。L06的0.62／0.607為教學算值，非專案選模結果。
+
+<a name="s28"></a>
+
+## S28｜訓練設定與增強名詞的界線
+
+[train.py，L110–112](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L110-L112)累積與weight_decay縮放；[L180–196](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L180-L196)最佳化器、參數群組與排程；[L341–349](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L341-L349)warmup；[L374–380](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/train.py#L374-L380)實際更新與EMA。
+
+有效loss係數及loss_ota路徑見S11。L05-B的增強名稱為一般概念解釋，不逐行核驗專案增強實際設定；momentum、衰減、warmup及學習率不互相等同。無訓練執行。
+
+## L06～L08與專案來源
+
+2026-11-30一次提前提供，原排12/02～12/04；各課預估時間不等於要求單日讀完130分鐘。L05-B亦提供約10分鐘補充，包含原L05預算。
+
+- L06兩張圖為自製評估流程與PR排序點，不含原圖、角色成績或官方圖表截取。
+- L07依使用者已提供且此前唯讀核對的32頁專案簡報，按實際頁序寫概念導覽及口說提示；不公開原PPT、姓名／學號、實測成績或完整設定表。
+- L08是既有知識回想與設備提示，不代填本人分工、經驗、計時或完成狀態。
+- 專案案例描述只作原簡報的讀法定位，沒有重新驗證run、資料集、模型、配對程式或結果。
+- 本批不新增YOLOv7原論文實驗主張，不把專案設定與成績混入原論文導讀；也不宣稱重現官方AP或硬體測速。

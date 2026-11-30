@@ -4,16 +4,17 @@
 
 本資料庫同時支援短期報告準備與長期知識累積。**YOLOv7 是物件偵測模型，本身不是生成式模型。**
 
-> 第一課已有理解自述，L02～L04尚未逐題檢核。目前進入L05：SE通道注意力，學習摘要、產生係數、重新加權，並分清通道係數與可學參數。
+> L06～L08及L05-B已一次提供，方便外出循序閱讀：先學評估，再看32頁概念導覽，最後用報告前口袋卡回想。各課教材提供與理解檢核分開。
 
 ## 今天從這裡開始
 
-1. [L05：SE通道注意力](foundations/L05_se_attention.md)（約50分鐘）。
-2. [L05複習與預設澄清](review/L05_review.md)。
-3. [接回專案第15頁的講稿](simpsons-report/L05_slide_bridge.md)。
-4. [每日排程v3摘要](SCHEDULE.md)、[32頁簡報學習對照](simpsons-report/SLIDE_LEARNING_MAP.md)與[實際進度](PROGRESS.md)。
+1. [L06：評估、選模與案例](foundations/L06_metrics_selection.md)（約50分鐘）＋[複習](review/L06_review.md)。
+2. [L07：32頁簡報概念導覽與短稿](simpsons-report/L07_full_deck_walkthrough.md)（約50分鐘）＋[自評](review/L07_review.md)。
+3. [L08：報告前30分鐘回想](simpsons-report/L08_pre_report_review.md)＋[手機口袋卡](review/L08_pocket_card.md)。
+4. 按需補看[L05-B：訓練設定速讀](foundations/L05B_training_settings.md)（包含於原L05預算）。
+5. [每日排程](SCHEDULE.md)、[32頁學習對照](simpsons-report/SLIDE_LEARNING_MAP.md)與[實際進度](PROGRESS.md)。
 
-先看主特徵與摘要兩條路，再算平均、係數及8192參數。需要回顧插入位置，可讀[L04架構讀圖](foundations/L04_architecture_reading.md)。教材可提前提供，不增加單日學習預算。
+三章一次備妥，不表示今天必須全讀完。可先在外閱讀L06，再按時間看L07；L08隨時可用來回想。文件使用相對連結，不需本機程式、模型或原始圖片。
 
 ## 學習目標
 
@@ -75,7 +76,7 @@ Focal Loss 與 SE 各有其原始研究，不能因專案使用或比較這些�
 
 ## 預計目錄
 
-下列是整理方向。**目前已發布L01–L05、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
+下列是整理方向。**目前已發布L01–L08及L05-B、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
 
 ```text
 yolov7-learning-notes/

@@ -12,9 +12,9 @@
 | [L04](L04_architecture_reading.md) | 損失回想、YOLOv7架構與尺寸讀圖 | 教材已提供，待回答 |
 | [L05](L05_se_attention.md) | SE通道注意力、係數與參數 | 教材已提供，待回答 |
 
-目前從L05開始。[L01複習](../review/L01_review.md)保留供按需回看，不要求先重做；[L02複習](../review/L02_review.md)保留供架構手算與自評。
+目前先讀L06，配合L07／L08準備報告。[L01複習](../review/L01_review.md)保留供按需回看，不要求先重做；[L02複習](../review/L02_review.md)保留供架構手算與自評。
 
-[L03複習](../review/L03_review.md)可練三種損失、加權與Focal。[L04看圖複習](../review/L04_review.md)對應本階段。[L05複習](../review/L05_review.md)對應本階段。下一課預計是評估指標與選輪，尚未發布。
+[L03複習](../review/L03_review.md)可練三種損失、加權與Focal。[L04看圖複習](../review/L04_review.md)對應本階段。[L05複習](../review/L05_review.md)對應本階段。[L06評估教材](L06_metrics_selection.md)與[L06複習](../review/L06_review.md)已提供。
 
 ## 各課問題與澄清
 
@@ -27,3 +27,12 @@
 | L05 | [預設澄清](L05_se_attention.md#l05-clarifications) | 係數、參數、形狀與效果界線；非個人實際提問 |
 
 歸檔日期2026-11-30。共通知識留在所屬課次；跨課必要條件互相連結。沒有將教材解說或參考答案當成使用者檢核結果。
+
+## 新提供教材
+
+- [L05-B：訓練設定速讀](L05B_training_settings.md)，約10分鐘補充。
+- [L06：評估、選模與案例](L06_metrics_selection.md)，約50分鐘。
+- [L07：32頁概念導覽](../simpsons-report/L07_full_deck_walkthrough.md)，約50分鐘。
+- [L08：報告前回想](../simpsons-report/L08_pre_report_review.md)，約30分鐘；[手機口袋卡](../review/L08_pocket_card.md)。
+
+提供不等於理解檢核通過，仍依實際回答及計時記錄。

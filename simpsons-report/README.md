@@ -15,4 +15,8 @@
 
 - [32頁簡報學習對照：LXX、原理與12/03前準備](SLIDE_LEARNING_MAP.md)
 
+- [L06：評估／選模／案例頁銜接](L06_slide_bridge.md)
+- [L07：32頁原理導覽、口說提示與問答](L07_full_deck_walkthrough.md)
+- [L08：報告前30分鐘回想](L08_pre_report_review.md)及[口袋卡](../review/L08_pocket_card.md)
+
 使用者尚未分配個人報告頁面，目前先準備核心技術。每次實際理解檢查後再記錄狀態，不把教材發布當成已通過。
