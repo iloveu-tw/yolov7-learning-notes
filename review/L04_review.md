@@ -68,6 +68,24 @@
 
 </details>
 
+## 9．下採樣與SPP池化，為什麼一個變小、一個不變？
+
+<details><summary>展開答案</summary>
+
+要一起看視窗、stride與padding。本課2×2、stride 2池化把4×4變2×2；SPPCSPC的5／9／13池化用stride 1與padding 2／4／6，維持寬高。不是所有池化都會下採樣。
+
+</details>
+
+## 10．Neck串接與IDetect彙整候選，有何不同？
+
+<details><summary>展開答案</summary>
+
+Neck沿通道串接相同寬高的特徵；IDetect推論時將各尺度解碼候選沿列數串接。例如80類條件下N×19,200×85、N×4,800×85及N×1,200×85合成N×25,200×85。這一步沒有消除重複框。
+
+</details>
+
+[回看六組實際問題與澄清](../foundations/L04_architecture_reading.md#l04-faq)。
+
 ## 看圖短講檢查
 
 - 能找到輸入、三條骨幹側路與最終預測嗎？

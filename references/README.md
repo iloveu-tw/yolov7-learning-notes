@@ -222,3 +222,18 @@ L03圖表用gamma=2、暫不含alpha，單獨解釋調節因子，並另列含al
 2026-11-29提供。兩張PNG為自製架構／尺寸重繪，一張Mermaid為局部連線圖；均無角色原圖或模型輸出。專案第9、15頁僅作獨立口說銜接，記為「簡報呈現的設計」，未以此核驗實際run或SE效果。
 
 本課對應v3的L03回想20分＋讀圖30分；提前提供不代表實際已花50分鐘或理解通過。來源定位用固定commit檔案行號，與原論文頁段引用分開。
+
+
+<a name="s21"></a>
+
+## S21｜L04問答：池化、隱式參數與後處理
+
+同一固定官方commit a207844b1ce82d204ab36d87d496728d3d2348e7：
+
+- [models/common.py，L30–36](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/common.py#L30-L36)：MP預設2×2、stride 2的最大池化。
+- [models/common.py，L433–459](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/models/common.py#L433-L459)：ImplicitA可學加法參數、ImplicitM可學乘法參數；IDetect如何使用它們另見S20。
+- [utils/general.py，L608–686](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/utils/general.py#L608-L686)：一般NMS路徑的候選篩選、類別分數處理、類別偏移與NMS。merge=False，不能把候選串接或一般NMS說成預設平均框座標。
+- 最近鄰配置依S16；上／下採樣數字矩陣與尺寸公式代入為自製教學例子，不是程式執行輸出。
+- SPPCSPC的5／9／13池化、stride 1與補邊維持空間尺寸依S17，不將池化一概當下採樣。
+
+2026-11-30把六組實際提問彙整到L04第14節；SE插入位置仍以專案簡報設計說明處理，未核驗專案模型／run。未新增YOLOv7主文實驗主張或效果數值。
