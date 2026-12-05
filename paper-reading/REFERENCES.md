@@ -28,3 +28,7 @@ YOLOv7: Trainable Bag-of-Freebies Sets New State-of-the-Art for Real-Time Object
 | C04 | [cfg/training/yolov7.yaml](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/cfg/training/yolov7.yaml) | 三尺度IDetect、末端RepConv |
 | C05 | [cfg/training/yolov7-w6.yaml](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/cfg/training/yolov7-w6.yaml) | 四尺度IAuxDetect |
 | C06 | [cfg/training/yolov7-e6e.yaml](https://github.com/WongKinYiu/yolov7/blob/a207844b1ce82d204ab36d87d496728d3d2348e7/cfg/training/yolov7-e6e.yaml) | 等效E-ELAN及partial aux配置 |
+
+## L09／L10深入定位｜2026-12-05
+
+新增[逐項來源與教學界線](L09_L10_SOURCES.md)，核對原文相關頁面與固定官方程式。§3.1依小節正文計為第1～3段，方法操作在第3段；舊摘要概括第1～2段的定位保留為歷史，本次新教材採核對後範圍。

@@ -4,7 +4,7 @@
 
 本資料庫同時支援短期報告準備與長期知識累積。**YOLOv7 是物件偵測模型，本身不是生成式模型。**
 
-> L06～L08及L05-B已一次提供，方便外出循序閱讀：先學評估，再看32頁概念導覽，最後用報告前口袋卡回想。各課教材提供與理解檢核分開。
+> 12/05新增L09與L10：研究問題、E-ELAN、複合縮放與規劃式重參數化。教材已提供至L10（含L05-B），理解與彩排依實際回饋記錄。
 
 ## 論文導讀遠端複習｜2026-12-05
 
@@ -17,13 +17,11 @@
 
 ## 今天從這裡開始
 
-1. [L06：評估、選模與案例](foundations/L06_metrics_selection.md)（約50分鐘）＋[複習](review/L06_review.md)。
-2. [L07：32頁簡報概念導覽與短稿](simpsons-report/L07_full_deck_walkthrough.md)（約50分鐘）＋[自評](review/L07_review.md)。
-3. [L08：報告前30分鐘回想](simpsons-report/L08_pre_report_review.md)＋[手機口袋卡](review/L08_pocket_card.md)。
-4. 按需補看[L05-B：訓練設定速讀](foundations/L05B_training_settings.md)（包含於原L05預算）。
-5. [每日排程](SCHEDULE.md)、[32頁學習對照](simpsons-report/SLIDE_LEARNING_MAP.md)與[實際進度](PROGRESS.md)。
+1. [L09：研究問題、E-ELAN與複合縮放](paper-reading/L09_research_eelan_scaling.md)（50分鐘）＋[複習](review/L09_review.md)。
+2. [L10：規劃式重參數化](paper-reading/L10_planned_reparameterization.md)（50分鐘，原排12/06）＋[複習](review/L10_review.md)。
+3. [論文課程入口](paper-reading/README.md)、[完整計畫](paper-reading/SHORT_TERM_PLAN_v3.md)與[進度](PROGRESS.md)。
 
-三章一次備妥，不表示今天必須全讀完。可先在外閱讀L06，再按時間看L07；L08隨時可用來回想。文件使用相對連結，不需本機程式、模型或原始圖片。
+兩課一起提供，不要求同日讀完100分鐘；L05-B與L06～L08可依卡點回補。圖片與公式可直接在GitHub閱讀，不需執行模型。論文導讀與專案結果分開。
 
 ## 學習目標
 
@@ -85,7 +83,7 @@ Focal Loss 與 SE 各有其原始研究，不能因專案使用或比較這些�
 
 ## 預計目錄
 
-下列是整理方向。**目前已發布L01–L08及L05-B、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
+下列是整理方向。**目前已發布L01–L10及L05-B、各課複習、進度、專案知識銜接及來源；其餘逐次加入**，未發布的文件不建立空連結：
 
 ```text
 yolov7-learning-notes/

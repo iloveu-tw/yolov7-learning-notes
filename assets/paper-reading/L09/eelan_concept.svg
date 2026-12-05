@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="610" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="610"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-610)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="35" y="568" style="font-family: sans-serif; font-size: 28px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,1136) scale(1,-1)">E-ELAN：擴展、重組、合併</text>
+			<text x="35" y="530" style="font-family: sans-serif; font-size: 17px;fill: rgb(27%,33%,41%); stroke:none;" transform="translate(0,1060) scale(1,-1)">教學概念圖；依主文Fig.2。不是完整官方架構或精確通道配置。</text>
+			<rect x="40" y="380" width="245" height="90" rx="6" ry="0" style="stroke: rgb(9%,40%,70%); stroke-linecap: butt; stroke-width: 1.6; fill: rgb(95%,98%,100%); fill-rule: evenodd;"/>
+			<text x="106.203" y="432.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,865) scale(1,-1)">Expand 擴展</text>
+			<text x="77.0" y="405.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,811) scale(1,-1)">通道與特徵轉換基數</text>
+			<rect x="375" y="380" width="245" height="90" rx="6" ry="0" style="stroke: rgb(9%,40%,70%); stroke-linecap: butt; stroke-width: 1.6; fill: rgb(95%,98%,100%); fill-rule: evenodd;"/>
+			<text x="445.782" y="432.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,865) scale(1,-1)">Shuffle 重組</text>
+			<text x="434.1065" y="405.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,811) scale(1,-1)">按g分組並串接</text>
+			<rect x="710" y="380" width="245" height="90" rx="6" ry="0" style="stroke: rgb(9%,40%,70%); stroke-linecap: butt; stroke-width: 1.6; fill: rgb(95%,98%,100%); fill-rule: evenodd;"/>
+			<text x="751.4935" y="432.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,865) scale(1,-1)">Merge cardinality</text>
+			<text x="747.0" y="405.5" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,811) scale(1,-1)">相容群組逐元素相加</text>
+			<path d="M 285,425 L 375,425 Z" style="stroke: rgb(27%,33%,41%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="375 425, 366.7105 428.5048, 366.7105 421.4952" style="stroke: rgb(27%,33%,41%); stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,33%,41%); fill-rule: evenodd;"/>
+			<path d="M 620,425 L 710,425 Z" style="stroke: rgb(27%,33%,41%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="710 425, 701.7105 428.5048, 701.7105 421.4952" style="stroke: rgb(27%,33%,41%); stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,33%,41%); fill-rule: evenodd;"/>
+			<rect x="115" y="190" width="770" height="95" rx="6" ry="0" style="stroke: rgb(9%,40%,70%); stroke-linecap: butt; stroke-width: 1.6; fill: rgb(95%,98%,100%); fill-rule: evenodd;"/>
+			<text x="275.0" y="244.5" style="font-family: sans-serif; font-size: 18px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,489) scale(1,-1)">重點：計算區塊改變，保留原轉換層設計與梯度傳遞考量</text>
+			<text x="311.0" y="218.5" style="font-family: sans-serif; font-size: 18px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,437) scale(1,-1)">串接：通道排在一起；相加：相同位置數字相加</text>
+			<text x="40" y="130" style="font-family: sans-serif; font-size: 19px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,260) scale(1,-1)">c是通道標示，g是分組參數，不是物件類別數。</text>
+			<text x="40" y="90" style="font-family: sans-serif; font-size: 18px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,180) scale(1,-1)">適用：E-ELAN概念／E6E討論；等效架構另看補充Fig.A3。</text>
+		</g>
+	</g>
+</svg>

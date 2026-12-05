@@ -2,7 +2,7 @@
 
 [回首頁](README.md) · [L06](foundations/L06_metrics_selection.md) · [L07](simpsons-report/L07_full_deck_walkthrough.md) · [L08](simpsons-report/L08_pre_report_review.md) · [v3排程](SCHEDULE.md)
 
-更新日期：2026-11-30。
+更新日期：2026-12-05。
 
 | 課次 | 教材狀態 | 理解狀態 | 實際口說／時間 |
 |---|---|---|---|
@@ -15,16 +15,18 @@
 | [L06：評估、選模與案例](foundations/L06_metrics_selection.md) | 教材、圖、算例、複習與講稿已提供 | 待回答 | 尚未記錄 |
 | [L07：32頁簡報導覽](simpsons-report/L07_full_deck_walkthrough.md) | 逐頁概念、口說提示與問答已提供 | 待短講與個人分工確認 | 尚未記錄 |
 | [L08：報告前回想](simpsons-report/L08_pre_report_review.md) | 30分鐘流程與口袋卡已提供 | 待實際回想／計時 | 尚未記錄 |
+| [L09：研究問題、E-ELAN與縮放](paper-reading/L09_research_eelan_scaling.md) | 圖解、手算、證據、講稿及複習已提供 | 待回答／短講 | 尚未記錄 |
+| [L10：規劃式重參數化](paper-reading/L10_planned_reparameterization.md) | 模組圖、BN與核融合手算、證據與複習已提供 | 待回答／短講 | 尚未記錄 |
 
 ## 現在從哪裡開始
 
-依使用者要求，一次提前提供L06～L08與L05-B。先讀L06的三種門檻及P／R算例，再讀L07所需頁面，最後以L08口袋卡回想。各課仍按v3分日，不要求一次讀完；沒有回答或計時不填通過。
+依要求提供[L09](paper-reading/L09_research_eelan_scaling.md)與[L10](paper-reading/L10_planned_reparameterization.md)，各50分鐘，分日讀。最近實際對話仍為L05／L05-B；沒有新增回饋，不推定L06～L08已理解。L09／L10教材已提供，待回答或指圖短講。
 
 ## 紀錄原則
 
 自述理解、逐題檢核、口頭彩排為不同證據。尊重使用者自述繼續下一課，沒有計時就不補填實際學習時長。
 
-下一階段L09回到原論文研究問題、E-ELAN與複合縮放，尚未發布。
+下一階段L11為主頭、輔助頭與標籤分配，尚未發布。
 
 ## 2026-11-30補充紀錄
 
@@ -51,3 +53,7 @@ L05-B、L06、L07、L08均有可讀教材；先前「待製作」紀錄是當時
 ## 2026-11-30：L05四組實際問答歸檔
 
 已將係數手算、W₁／W₂來源、256→16→256與SE用途四組實際提問整理於[L05第13節](foundations/L05_se_attention.md#l05-user-qa)。原逐步手算保留，新增導覽、摘要路徑圖、參數比較、街景教學例子、限制及四題複習。預設澄清與實際提問分開；未將提問解說當成理解通過，未補填時間。原簡報與實驗紀錄不變。
+
+## 2026-12-05：L09／L10提供
+
+依v3各50分鐘提供兩課；3張自製SVG、2份複習及獨立來源定位表。核對CVF原PDF雜湊、頁碼與相關頁面、固定官方程式；§3.1段落定位更新為第1–3段，操作細節在第3段。無模型執行、PPT製作或專案數據混入；理解與時間未代填。
