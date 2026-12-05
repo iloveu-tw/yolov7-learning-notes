@@ -8,6 +8,8 @@
 
 ## 論文導讀遠端複習｜2026-12-05
 
+- [完整版v3每日學習計畫](paper-reading/SHORT_TERM_PLAN_v3.md)與[完整學習進度紀錄](paper-reading/LEARNING_PROGRESS.md)（12/05同步，既有狀態保留）
+
 - [15頁主報告＋5頁備用：章節、主標題、副標題與主要內容](paper-reading/PAGE_RECALL_2026-12-05_v1.md)
 - [論文版本、引用規則與官方來源](paper-reading/REFERENCES.md)
 
